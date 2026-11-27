@@ -1,0 +1,135 @@
+/* うづら統計 — 紙のような暖かい背景に、紺と朱の統計ポータル */
+:root {
+  --paper: #faf7f1;
+  --ink: #22303c;
+  --muted: #5b6b78;
+  --navy: #274b73;
+  --navy-dark: #16324f;
+  --teal: #2f7d6d;
+  --rust: #c25e3a;
+  --line: #e3dccf;
+  --card: #ffffff;
+  --focus: #b7791f;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+  line-height: 1.7;
+}
+a { color: var(--navy); }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.site-header { background: var(--navy-dark); color: #fff; }
+.header-inner {
+  max-width: 1080px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; }
+.brand-mark { width: 44px; height: 44px; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.25; }
+.brand-text strong { font-size: 1.25rem; letter-spacing: .04em; }
+.brand-text small { font-size: .75rem; opacity: .85; }
+nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+nav a {
+  color: #dce6f0; text-decoration: none; padding: 6px 12px; border-radius: 999px;
+  font-size: .92rem; white-space: nowrap;
+}
+nav a:hover { background: rgba(255,255,255,.14); color: #fff; }
+nav a[aria-current="page"] { background: #fff; color: var(--navy-dark); font-weight: 700; }
+
+.content { max-width: 1080px; margin: 0 auto; padding: 28px 20px 40px; }
+h1 { font-size: 1.7rem; margin: 4px 0 8px; color: var(--navy-dark); letter-spacing: .02em; }
+h2 { font-size: 1.2rem; margin: 0 0 12px; color: var(--navy-dark); border-left: 5px solid var(--rust); padding-left: 10px; }
+.page-lead { color: var(--muted); margin: 0 0 20px; }
+
+.hero { margin: 8px 0 24px; }
+.hero h1 { font-size: 2rem; }
+.hero-lead { color: var(--muted); max-width: 640px; }
+
+.kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 22px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 16px 18px;
+}
+.kpi-value { font-size: 1.7rem; font-weight: 800; color: var(--navy-dark); margin: 0; line-height: 1.3; }
+.kpi-note { margin: 2px 0; font-weight: 700; }
+.kpi-change { margin: 2px 0; color: var(--muted); font-size: .9rem; }
+.kpi-source { margin: 8px 0 0; font-size: .78rem; color: var(--muted); }
+
+.panel {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 20px 22px; margin: 0 0 22px;
+}
+.panel-note { color: var(--muted); font-size: .95rem; }
+.source-line { font-size: .8rem; color: var(--muted); margin: 12px 0 0; }
+.split { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: center; }
+.legend { list-style: none; padding: 0; margin: 0; }
+.legend li { margin: 10px 0; }
+.swatch { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -1px; }
+.link-list { list-style: none; padding: 0; margin: 0; }
+.link-list li { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.link-list li:last-child { border-bottom: 0; }
+.link-list a { font-weight: 700; }
+.bullets { margin: 0; padding-left: 1.2em; }
+.bullets li { margin: 8px 0; }
+
+.chart-svg { width: 100%; height: auto; display: block; }
+.chart-svg .grid { stroke: #e8e2d4; stroke-width: 1; }
+.chart-svg .axis { fill: var(--muted); font-size: 12px; }
+.chart-svg .line { stroke: var(--navy); stroke-width: 3; }
+.chart-svg .area { fill: rgba(39,75,115,.12); }
+.chart-svg .dot { fill: var(--navy); }
+.chart-svg .dot.peak { fill: var(--rust); }
+.chart-svg .dotlabel { fill: var(--ink); font-size: 12px; font-weight: 700; }
+.chart-svg .bar { fill: var(--navy); }
+.chart-svg .barlabel { fill: var(--ink); font-size: 12px; font-weight: 700; }
+.donut { width: 100%; max-width: 240px; height: auto; display: block; margin: 0 auto; }
+.donut-big { fill: var(--navy-dark); font-size: 15px; font-weight: 800; }
+
+.data-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: .95rem; }
+.data-table th, .data-table td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.data-table th { background: #f1ece1; color: var(--navy-dark); }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.controls { display: flex; gap: 16px; flex-wrap: wrap; align-items: end; margin: 0 0 12px; }
+.controls label { font-weight: 700; font-size: .92rem; display: flex; flex-direction: column; gap: 4px; }
+.controls input, .controls select {
+  font: inherit; padding: 8px 10px; border: 1.5px solid #c9c0ab; border-radius: 8px;
+  background: #fff; color: var(--ink); min-width: 220px;
+}
+.hbar-chart { margin: 8px 0; }
+.hbar-row { display: grid; grid-template-columns: 110px 1fr 220px; gap: 12px; align-items: center; margin: 12px 0; }
+.hbar-label { font-weight: 700; }
+.hbar-track { background: #efe9db; border-radius: 999px; height: 22px; overflow: hidden; }
+.hbar-fill { height: 100%; border-radius: 999px; }
+.hbar-value { font-variant-numeric: tabular-nums; font-size: .95rem; }
+
+.future-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 0 0 14px; }
+.source-list { list-style: none; padding: 0; margin: 0; }
+.source-list li { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.source-list li:last-child { border-bottom: 0; }
+.source-list a { font-weight: 700; word-break: break-all; }
+.source-list .covers { color: var(--muted); font-size: .9rem; }
+
+.site-footer {
+  border-top: 1px solid var(--line); padding: 22px 20px 30px;
+  color: var(--muted); font-size: .85rem; text-align: center;
+}
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 760px) {
+  .kpi-grid, .future-grid { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.55rem; }
+  h1 { font-size: 1.4rem; }
+  .header-inner { gap: 10px; }
+  nav { margin-left: 0; }
+  .hbar-row { grid-template-columns: 84px 1fr; }
+  .hbar-value { grid-column: 2; }
+  .content { padding: 20px 14px 32px; }
+  .panel { padding: 16px; }
+}
